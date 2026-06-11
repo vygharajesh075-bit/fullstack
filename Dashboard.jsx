@@ -5,7 +5,7 @@ import Navbar from "../components/Navbar";
 export default function Dashboard() {
   const token = localStorage.getItem("token");
 
-  // ================= STUDY (PERSONAL) =================
+  // ================= STUDY (PERSONAL) ================= 
   const [studyTasks, setStudyTasks] = useState([]);
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDesc, setTaskDesc] = useState("");
@@ -79,7 +79,7 @@ export default function Dashboard() {
       // later you can connect OpenAI backend here
       setTimeout(() => {
         setAiResponse(
-          `AI Response (mock): You asked -> "${aiPrompt}"`
+          `helloooooooo ${aiPrompt}`
         );
       }, 800);
 
@@ -126,6 +126,7 @@ export default function Dashboard() {
       {/* 📚 STUDY SECTION */}
       {/* ===================================================== */}
      
+
 
       {/* ===================================================== */}
       {/* 🤖 AI SECTION */}

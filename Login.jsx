@@ -6,71 +6,55 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
   const loginUser = async () => {
     try {
-      setLoading(true);
-      setError("");
+      const res = await axios.post(
+        "http://127.0.0.1:5000/api/auth/login",
+        { email, password }
+      );
 
-     const res = await axios.post(
-  "http://localhost:5000/api/auth/login",
-  {
-    email,
-    password
-  },
-  {
-    headers: {
-      "Content-Type": "application/json"
-    }
-  }
-);
       localStorage.setItem("token", res.data.token);
 
       alert("Login Successful 🚀");
       navigate("/dashboard");
 
     } catch (err) {
-      console.log("LOGIN ERROR:", err.response?.data);
-
-setError(
-  err.response?.data?.error ||
-  err.response?.data?.message ||
-  "Login failed"
-);
-    } finally {
-      setLoading(false);
+      setError(
+        err.response?.data?.message || "Login failed"
+      );
     }
   };
 
   return (
-    <div className="login-box">
-      <h2>Login</h2>
+    <div className="auth-container">
+      <div className="login-box">
+        <h1>Login</h1>
 
-      <input
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
+        <input
+          placeholder="Email"
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
+        <input
+          type="password"
+          placeholder="Password"
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-      <button onClick={loginUser} disabled={loading}>
-        {loading ? "Logging in..." : "Login"}
-      </button>
+        <button onClick={loginUser}>Login</button>
 
-      {error && (
-        <p style={{ color: "#ff4d4d", marginTop: "10px" }}>
-          {error}
+        {error && <p className="error-text">{error}</p>}
+
+        <p>
+          Don’t have an account?
+          <button onClick={() => navigate("/register")}>
+            Register
+          </button>
         </p>
-      )}
+      </div>
     </div>
   );
 }

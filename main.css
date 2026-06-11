@@ -1,0 +1,269 @@
+
+/* ===============================
+   GLOBAL RESET
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* ===============================
+   BODY
+================================ */
+body {
+  font-family: "Poppins", sans-serif;
+
+  background: linear-gradient(
+    270deg,
+    #0f0c29,
+    #302b63,
+    #24243e,
+    #3a0ca3
+  );
+
+  background-size: 400% 400%;
+  animation: gradientFlow 18s ease infinite;
+
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===============================
+   CONTAINER
+================================ */
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+  padding: 24px;
+}
+
+/* ===============================
+   NAVBAR (FIXED - SINGLE VERSION)
+================================ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 14px 28px;
+  margin: 15px;
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+}
+
+/* NAV LINKS */
+.nav-left {
+  display: flex;
+  gap: 14px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 12px;
+  transition: 0.3s ease;
+  font-weight: 500;
+}
+
+.navbar a:hover {
+  background: linear-gradient(135deg, #f72585, #7209b7);
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px #f72585;
+}
+
+.navbar a.active {
+  background: linear-gradient(135deg, #ff4d8d, #7209b7);
+  box-shadow: 0 0 18px rgba(255, 77, 141, 0.8);
+}
+
+/* RIGHT BUTTON (if used) */
+.nav-right button {
+  background: linear-gradient(135deg, #ff4d8d, #7209b7);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+}
+
+.nav-right button:hover {
+  transform: scale(1.05);
+}
+
+/* ===============================
+   HEADINGS
+================================ */
+h1, h2 {
+  margin-bottom: 18px;
+}
+
+/* ===============================
+   CARD
+================================ */
+.card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(22px);
+
+  border-radius: 18px;
+  padding: 18px;
+  margin: 14px 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* ===============================
+   INPUTS
+================================ */
+input, textarea {
+  display: block;
+  width: 320px;
+  margin: 6px auto;
+
+  padding: 12px;
+  border-radius: 12px;
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+
+  outline: none;
+  transition: 0.25s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: #f72585;
+  box-shadow: 0 0 12px rgba(247,37,133,0.5);
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+button {
+  background: linear-gradient(135deg, #ff4d8d, #7209b7);
+  border: none;
+  padding: 11px 16px;
+  border-radius: 12px;
+
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* ===============================
+   LOGIN BOX
+================================ */
+.login-box {
+  width: 380px;
+  margin: 120px auto;
+
+  padding: 28px;
+
+  border-radius: 20px;
+
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(25px);
+
+  text-align: center;
+
+  box-shadow: 0 0 50px rgba(0,0,0,0.6);
+}
+
+/* ===============================
+   GRID
+================================ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+/* ===============================
+   SCROLLBAR
+================================ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#f72585, #7209b7);
+  border-radius: 10px;
+}
+
+/* ===============================
+   ANIMATION
+================================ */
+.fade-in {
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   MOBILE FIX
+================================ */
+@media (max-width: 600px) {
+  .login-box {
+    width: 92%;
+  }
+
+  input, textarea {
+    width: 90%;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .nav-left {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
